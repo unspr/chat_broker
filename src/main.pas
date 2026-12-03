@@ -167,8 +167,8 @@ begin
   begin
     FIsReceivingAI := False;
     FCurrentAIViewer := nil;
+    SendBtn.Enabled := True; // Enable SendBtn when SSE is done
   end;
-  SendBtn.Enabled := True; // Enable SendBtn when SSE is done
 end;
 
 procedure TMainForm.OnSSEError(Sender: TObject; const AError: string);

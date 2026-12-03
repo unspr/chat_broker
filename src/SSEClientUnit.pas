@@ -231,13 +231,14 @@ begin
           SetString(LineBuffer, PAnsiChar(@Buffer[0]), BytesReceived)
         end;
           FCurrentEvent.Data := LineBuffer;
+          FCurrentEvent.IsEnd := False;
           Synchronize(@DoEvent);
       end
       else if BytesReceived = 0 then
       begin
         DebugLn('ChatRouter.exe closed connection. Full response received.');
         FCurrentEvent.Data := '';
-        FCurrentEvent.IsEnd := False;
+        FCurrentEvent.IsEnd := True;
         Synchronize(@DoEvent);
         Break;
       end
